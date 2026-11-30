@@ -65,4 +65,9 @@ message AudioSourceUpdate {
     optional float doppler_level = 16;
     optional common.AnimationCurve spread = 17;
     optional common.AnimationCurve volume_rolloff = 18;
+    optional bool loop = 19;
+    // AudioRolloffMode
+    optional int32 rolloff_mode = 20;
+    optional float min_distance = 21;
+    optional float max_distance = 22;
 }
