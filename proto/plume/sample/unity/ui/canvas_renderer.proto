@@ -17,7 +17,6 @@ message CanvasRendererDestroy {
 message CanvasRendererUpdate {
     ComponentIdentifier component = 1;
     optional bool cull_transparent_mesh = 2;
-    // Vertex color multiplier set through CanvasRenderer.SetColor/SetAlpha, e.g. by Selectable color tint
-    // transitions (CrossFadeColor) and CanvasGroup-independent alpha fades.
+    // Vertex color multiplier (CanvasRenderer.SetColor/SetAlpha), e.g. Selectable tints and CrossFade fades.
     optional common.Color color = 3;
 }
