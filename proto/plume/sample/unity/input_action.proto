@@ -21,7 +21,16 @@ message InputAction {
         common.Vector3 vector3 = 9;
         common.Quaternion quaternion = 10;
         ButtonValue button = 11;
+        // A value of a type that the fields above do not represent (e.g. an XR pose)
+        RawValue raw = 12;
     }
+}
+
+// A value stored as its memory layout, to be decoded according to its type.
+message RawValue {
+    // Full name of the value's C# type, e.g. "UnityEngine.InputSystem.XR.PoseState"
+    string type = 1;
+    bytes data = 2;
 }
 
 message ButtonValue {
