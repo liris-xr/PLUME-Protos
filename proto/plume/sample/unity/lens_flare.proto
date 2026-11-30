@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/animation_curve.proto";
+
+// Mirrors UnityEngine.Rendering.LensFlareComponentSRP.
+message LensFlareCreate {
+    ComponentIdentifier component = 1;
+}
+
+message LensFlareDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message LensFlareUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional AssetIdentifier lens_flare_data = 3;
+    optional float intensity = 4;
+    optional float scale = 5;
+    optional float max_attenuation_distance = 6;
+    optional float max_attenuation_scale = 7;
+    optional common.AnimationCurve distance_attenuation_curve = 8;
+    optional common.AnimationCurve scale_by_distance_curve = 9;
+    optional bool attenuation_by_light_shape = 10;
+    optional common.AnimationCurve radial_screen_attenuation_curve = 11;
+    optional bool use_occlusion = 12;
+    optional float occlusion_radius = 13;
+    optional uint32 sample_count = 14;
+    optional float occlusion_offset = 15;
+    optional bool allow_off_screen = 16;
+    optional bool volumetric_cloud_occlusion = 17;
+}

@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package plume.sample.unity.hdrp;
+option csharp_namespace = "PLUME.Sample.Unity.HDRP";
+
+import "plume/sample/unity/identifiers.proto";
+
+message StaticLightingSkyCreate {
+    ComponentIdentifier component = 1;
+}
+
+message StaticLightingSkyDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message StaticLightingSkyUpdate {
+    ComponentIdentifier component = 1;
+    optional AssetIdentifier profile = 2;
+    optional int32 static_lighting_sky_unique_id = 3;
+    optional int32 static_lighting_clouds_unique_id = 4;
+}

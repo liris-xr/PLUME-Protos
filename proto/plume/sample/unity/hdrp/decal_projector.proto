@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package plume.sample.unity.hdrp;
+option csharp_namespace = "PLUME.Sample.Unity.HDRP";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/vector2.proto";
+import "plume/sample/common/vector3.proto";
+
+message DecalProjectorCreate {
+    ComponentIdentifier component = 1;
+}
+
+message DecalProjectorDestroy {
+    ComponentIdentifier component = 1;
+}
+
+// Mirrors UnityEngine.Rendering.HighDefinition.DecalProjector.
+message DecalProjectorUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional AssetIdentifier material = 3;
+    optional common.Vector3 size = 4;
+    optional common.Vector3 pivot = 5;
+    optional common.Vector2 uv_scale = 6;
+    optional common.Vector2 uv_bias = 7;
+    optional float fade_factor = 8;
+    optional float draw_distance = 9;
+    optional float fade_scale = 10;
+    optional float start_angle_fade = 11;
+    optional float end_angle_fade = 12;
+    optional uint32 decal_layer_mask = 13;
+    optional DecalScaleMode scale_mode = 14;
+    optional bool affects_transparency = 15;
+}
+
+enum DecalScaleMode {
+    DECAL_SCALE_MODE_SCALE_INVARIANT = 0;
+    DECAL_SCALE_MODE_UNSPECIFIED = -1;
+    DECAL_SCALE_MODE_INHERIT_FROM_HIERARCHY = 1;
+}

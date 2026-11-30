@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+
+// Particles are not recorded: a player copies the settings from the source asset and re-simulates the system with
+// the recorded seed, events and frame time steps (TimeUpdate), which is deterministic.
+message ParticleSystemCreate {
+    ComponentIdentifier component = 1;
+}
+
+message ParticleSystemDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message ParticleSystemUpdate {
+    ComponentIdentifier component = 1;
+    // Prefab the system was instantiated from
+    optional AssetIdentifier source = 2;
+    // Sibling indices from the source prefab's root to the system's GameObject (e.g. "0/2"), "" for the root
+    optional string source_path = 3;
+    // Scene system whose settings are exported with the bundle, for systems placed in a scene or copied from one:
+    // a copy named by its GUID in the prefab Assets/PLUME/Generated/ParticleSystems/<scene GUID>.prefab
+    optional ComponentIdentifier source_component = 4;
+    // Sub-emitters reference other systems: recorded as they are not kept by the exported settings
+    optional SubEmitters sub_emitters = 5;
+
+    message SubEmitters {
+        repeated SubEmitter sub_emitters = 1;
+    }
+}
+
+message SubEmitter {
+    ComponentIdentifier system = 1;
+    SubEmitterType type = 2;
+    // UnityEngine.ParticleSystemSubEmitterProperties flags
+    int32 properties = 3;
+    float emit_probability = 4;
+}
+
+enum SubEmitterType {
+    SUB_EMITTER_TYPE_BIRTH = 0;
+    SUB_EMITTER_TYPE_UNSPECIFIED = -1;
+    SUB_EMITTER_TYPE_COLLISION = 1;
+    SUB_EMITTER_TYPE_DEATH = 2;
+    SUB_EMITTER_TYPE_TRIGGER = 3;
+    SUB_EMITTER_TYPE_MANUAL = 4;
+}
+
+message ParticleSystemEvent {
+    ComponentIdentifier component = 1;
+
+    oneof event {
+        Play play = 2;
+        Stop stop = 3;
+        Pause pause = 4;
+        Clear clear = 5;
+        Emit emit = 6;
+        Simulate simulate = 7;
+    }
+
+    message Play {
+        uint32 random_seed = 1;
+    }
+
+    message Stop {
+        bool clear = 1;
+    }
+
+    message Pause {
+    }
+
+    message Clear {
+    }
+
+    message Emit {
+        int32 count = 1;
+    }
+
+    message Simulate {
+        float time = 1;
+        bool restart = 2;
+        bool fixed_time_step = 3;
+    }
+}

@@ -4,6 +4,7 @@ package plume.sample.unity;
 option csharp_namespace = "PLUME.Sample.Unity";
 
 import "plume/sample/unity/identifiers.proto";
+import "plume/sample/unity/rendering.proto";
 import "plume/sample/common/bounds.proto";
 import "plume/sample/common/vector4.proto";
 
@@ -17,6 +18,12 @@ message RendererUpdate {
     optional common.Vector4 lightmap_scale_offset = 6;
     optional int32 realtime_lightmap_index = 7;
     optional common.Vector4 realtime_lightmap_scale_offset = 8;
+    optional LightProbeUsage light_probe_usage = 9;
+    optional ReflectionProbeUsage reflection_probe_usage = 10;
+    // Transform used to sample light and reflection probes, instead of the renderer's bounds center
+    optional ComponentIdentifier probe_anchor = 11;
+    optional int32 sorting_layer_id = 12;
+    optional int32 sorting_order = 13;
 
     message Materials {
         repeated AssetIdentifier ids = 1;

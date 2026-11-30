@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/vector4.proto";
+
+// A material created at runtime (Renderer.material, new Material, Instantiate), which is not in the bundle.
+message MaterialCreate {
+    // Runtime identifier, referenced by renderers like an asset
+    AssetIdentifier material = 1;
+
+    oneof source {
+        AssetIdentifier source_material = 2;
+        AssetIdentifier shader = 3;
+    }
+}
+
+message MaterialDestroy {
+    AssetIdentifier material = 1;
+}
+
+message MaterialUpdate {
+    AssetIdentifier material = 1;
+    optional AssetIdentifier shader = 2;
+    optional int32 render_queue = 3;
+    repeated MaterialProperty properties = 4;
+    repeated string enabled_keywords = 5;
+    repeated string disabled_keywords = 6;
+}
+
+// Values set on a renderer through Renderer.SetPropertyBlock. Replaces the previous block of the same index.
+message RendererPropertyBlockUpdate {
+    ComponentIdentifier component = 1;
+    // Material index, -1 for the block applying to every material
+    int32 material_index = 2;
+    repeated MaterialProperty properties = 3;
+}
+
+message MaterialProperty {
+    string name = 1;
+
+    oneof value {
+        float float_value = 2;
+        int32 int_value = 3;
+        common.Color color_value = 4;
+        common.Vector4 vector_value = 5;
+        AssetIdentifier texture_value = 7;
+        // Scale (x, y) and offset (z, w) of the texture property
+        common.Vector4 texture_scale_offset_value = 8;
+    }
+}

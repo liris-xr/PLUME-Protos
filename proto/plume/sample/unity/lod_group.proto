@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/vector3.proto";
+
+message LODGroupCreate {
+    ComponentIdentifier component = 1;
+}
+
+message LODGroupDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message LODGroupUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional common.Vector3 local_reference_point = 3;
+    optional float size = 4;
+    optional LODFadeMode fade_mode = 5;
+    optional bool animate_cross_fading = 6;
+    optional LODs lods = 7;
+
+    message LODs {
+        repeated LOD lods = 1;
+    }
+}
+
+message LOD {
+    float screen_relative_transition_height = 1;
+    float fade_transition_width = 2;
+    repeated ComponentIdentifier renderers = 3;
+}
+
+enum LODFadeMode {
+    LOD_FADE_MODE_NONE = 0;
+    LOD_FADE_MODE_UNSPECIFIED = -1;
+    LOD_FADE_MODE_CROSS_FADE = 1;
+    LOD_FADE_MODE_SPEED_TREE = 2;
+}

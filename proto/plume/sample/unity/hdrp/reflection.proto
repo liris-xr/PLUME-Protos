@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package plume.sample.unity.hdrp;
+option csharp_namespace = "PLUME.Sample.Unity.HDRP";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/vector3.proto";
+
+message HDAdditionalReflectionDataCreate {
+    ComponentIdentifier component = 1;
+}
+
+message HDAdditionalReflectionDataDestroy {
+    ComponentIdentifier component = 1;
+}
+
+// Mirrors UnityEngine.Rendering.HighDefinition.HDAdditionalReflectionData (HDProbe). HDRP reads the probe's
+// textures and volumes from here, not from the core ReflectionProbe component.
+message HDAdditionalReflectionDataUpdate {
+    ComponentIdentifier component = 1;
+    optional ProbeMode mode = 2;
+    optional AssetIdentifier baked_texture = 3;
+    optional AssetIdentifier custom_texture = 4;
+    optional float multiplier = 5;
+    optional float weight = 6;
+    optional float fade_distance = 7;
+    optional float range_compression_factor = 8;
+    optional uint32 light_layers = 9;
+    // Unset when the influence volume is used as proxy volume
+    optional ComponentIdentifier proxy_volume = 10;
+    optional InfluenceVolume influence_volume = 11;
+}
+
+message InfluenceVolume {
+    InfluenceShape shape = 1;
+    common.Vector3 box_size = 2;
+    common.Vector3 box_blend_distance_positive = 3;
+    common.Vector3 box_blend_distance_negative = 4;
+    common.Vector3 box_blend_normal_distance_positive = 5;
+    common.Vector3 box_blend_normal_distance_negative = 6;
+    common.Vector3 box_side_fade_positive = 7;
+    common.Vector3 box_side_fade_negative = 8;
+    float sphere_radius = 9;
+    float sphere_blend_distance = 10;
+    float sphere_blend_normal_distance = 11;
+}
+
+message ReflectionProxyVolumeCreate {
+    ComponentIdentifier component = 1;
+}
+
+message ReflectionProxyVolumeDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message ReflectionProxyVolumeUpdate {
+    ComponentIdentifier component = 1;
+    optional ProxyShape shape = 2;
+    optional common.Vector3 box_size = 3;
+    optional float sphere_radius = 4;
+}
+
+enum ProbeMode {
+    PROBE_MODE_BAKED = 0;
+    PROBE_MODE_UNSPECIFIED = -1;
+    PROBE_MODE_REALTIME = 1;
+    PROBE_MODE_CUSTOM = 2;
+}
+
+enum InfluenceShape {
+    INFLUENCE_SHAPE_BOX = 0;
+    INFLUENCE_SHAPE_UNSPECIFIED = -1;
+    INFLUENCE_SHAPE_SPHERE = 1;
+}
+
+enum ProxyShape {
+    PROXY_SHAPE_BOX = 0;
+    PROXY_SHAPE_UNSPECIFIED = -1;
+    PROXY_SHAPE_SPHERE = 1;
+    PROXY_SHAPE_INFINITE = 2;
+}

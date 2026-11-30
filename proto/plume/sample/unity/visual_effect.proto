@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/animation_curve.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/matrix4x4.proto";
+import "plume/sample/common/vector2.proto";
+import "plume/sample/common/vector3.proto";
+import "plume/sample/common/vector4.proto";
+
+// A VFX Graph effect. A player re-simulates it from its asset with the recorded seed, properties, events and frame
+// time steps (TimeUpdate).
+message VisualEffectCreate {
+    ComponentIdentifier component = 1;
+}
+
+message VisualEffectDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message VisualEffectUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional AssetIdentifier visual_effect_asset = 3;
+    optional uint32 start_seed = 4;
+    optional bool reset_seed_on_play = 5;
+    optional string initial_event_name = 6;
+    optional float play_rate = 7;
+    optional bool pause = 8;
+    repeated VisualEffectProperty properties = 9;
+}
+
+message VisualEffectEvent {
+    ComponentIdentifier component = 1;
+
+    oneof event {
+        // Play and Stop send the OnPlay and OnStop events
+        string send_event_name = 2;
+        bool reinit = 3;
+    }
+}
+
+message VisualEffectProperty {
+    string name = 1;
+
+    oneof value {
+        bool bool_value = 2;
+        int32 int_value = 3;
+        uint32 uint_value = 4;
+        float float_value = 5;
+        common.Vector2 vector2_value = 6;
+        common.Vector3 vector3_value = 7;
+        common.Vector4 vector4_value = 8;
+        common.Matrix4x4 matrix_value = 9;
+        common.AnimationCurve animation_curve_value = 10;
+        common.ColorGradient gradient_value = 11;
+        AssetIdentifier texture_value = 12;
+        AssetIdentifier mesh_value = 13;
+    }
+}

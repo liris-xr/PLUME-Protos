@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/unity/line_renderer.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/vector2.proto";
+
+message SpriteRendererCreate {
+    ComponentIdentifier component = 1;
+}
+
+message SpriteRendererDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message SpriteRendererUpdate {
+    ComponentIdentifier component = 1;
+    optional AssetIdentifier sprite = 2;
+    optional common.Color color = 3;
+    optional bool flip_x = 4;
+    optional bool flip_y = 5;
+    optional SpriteDrawMode draw_mode = 6;
+    optional common.Vector2 size = 7;
+    optional SpriteTileMode tile_mode = 8;
+    optional float adaptive_mode_threshold = 9;
+    optional MaskInteraction mask_interaction = 10;
+    optional SpriteSortPoint sprite_sort_point = 11;
+}
+
+enum SpriteDrawMode {
+    SPRITE_DRAW_MODE_SIMPLE = 0;
+    SPRITE_DRAW_MODE_UNSPECIFIED = -1;
+    SPRITE_DRAW_MODE_SLICED = 1;
+    SPRITE_DRAW_MODE_TILED = 2;
+}
+
+enum SpriteTileMode {
+    SPRITE_TILE_MODE_CONTINUOUS = 0;
+    SPRITE_TILE_MODE_UNSPECIFIED = -1;
+    SPRITE_TILE_MODE_ADAPTIVE = 1;
+}
+
+enum SpriteSortPoint {
+    SPRITE_SORT_POINT_CENTER = 0;
+    SPRITE_SORT_POINT_UNSPECIFIED = -1;
+    SPRITE_SORT_POINT_PIVOT = 1;
+}
