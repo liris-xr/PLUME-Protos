@@ -24,6 +24,9 @@ message RendererUpdate {
     optional ComponentIdentifier probe_anchor = 11;
     optional int32 sorting_layer_id = 12;
     optional int32 sorting_order = 13;
+    optional ShadowCastingMode shadow_casting_mode = 14;
+    optional bool receive_shadows = 15;
+    optional uint32 rendering_layer_mask = 16;
 
     message Materials {
         repeated AssetIdentifier ids = 1;
