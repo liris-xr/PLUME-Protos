@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+
+// What an Animator does, for analysis: its effects (transforms, blend shapes, properties) are recorded by the
+// components it animates.
+message AnimatorUpdate {
+    ComponentIdentifier component = 1;
+    optional AssetIdentifier controller = 2;
+    optional float speed = 3;
+    // Parameters whose value changed (all of them when the animator starts being recorded)
+    repeated AnimatorParameter parameters = 4;
+    // Layers whose current state changed
+    repeated AnimatorLayerState layers = 5;
+}
+
+message AnimatorParameter {
+    string name = 1;
+
+    oneof value {
+        float float_value = 2;
+        int32 int_value = 3;
+        // Bool and trigger parameters
+        bool bool_value = 4;
+    }
+}
+
+message AnimatorLayerState {
+    int32 layer = 1;
+    int32 state_full_path_hash = 2;
+    // Clip of the state with the highest weight, "" for none
+    string clip = 3;
+    float weight = 4;
+}
+
+// An animation event reached by the playback of an animator's clip.
+message AnimationEventFired {
+    ComponentIdentifier component = 1;
+    string function_name = 2;
+    string clip = 3;
+    float time = 4;
+    string string_parameter = 5;
+    float float_parameter = 6;
+    int32 int_parameter = 7;
+    AssetIdentifier object_reference_parameter = 8;
+}
