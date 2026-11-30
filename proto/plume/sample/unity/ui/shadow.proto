@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package plume.sample.unity.ui;
+option csharp_namespace = "PLUME.Sample.Unity.UI";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/vector2.proto";
+
+// Shared by UnityEngine.UI.Shadow and UnityEngine.UI.Outline (a Shadow drawn in four directions)
+
+message ShadowCreate {
+    ComponentIdentifier component = 1;
+    bool outline = 2;
+}
+
+message ShadowDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message ShadowUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional common.Color effect_color = 3;
+    optional common.Vector2 effect_distance = 4;
+    optional bool use_graphic_alpha = 5;
+}
