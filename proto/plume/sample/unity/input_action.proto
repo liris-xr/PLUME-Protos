@@ -26,11 +26,47 @@ message InputAction {
     }
 }
 
-// A value stored as its memory layout, to be decoded according to its type.
+// A value stored as its memory bytes, decoded with the RawValueLayout of its type.
 message RawValue {
     // Full name of the value's C# type, e.g. "UnityEngine.InputSystem.XR.PoseState"
     string type = 1;
     bytes data = 2;
+}
+
+// Memory layout (little-endian) of a RawValue type, measured from the recording application and recorded once per
+// record, before the first value of the type.
+message RawValueLayout {
+    // Full name of the C# type, as in RawValue.type
+    string type = 1;
+    uint32 size = 2;
+    // Scalar fields, nested structures flattened with dotted names (e.g. "position.x")
+    repeated RawValueField fields = 3;
+}
+
+message RawValueField {
+    // "value" for a scalar type
+    string name = 1;
+    uint32 offset = 2;
+    ScalarType type = 3;
+    // Number of consecutive elements: 1, or the length of a fixed-size buffer
+    uint32 count = 4;
+}
+
+enum ScalarType {
+    SCALAR_TYPE_UNSPECIFIED = 0;
+    SCALAR_TYPE_BOOL = 1;
+    SCALAR_TYPE_INT8 = 2;
+    SCALAR_TYPE_UINT8 = 3;
+    SCALAR_TYPE_INT16 = 4;
+    SCALAR_TYPE_UINT16 = 5;
+    SCALAR_TYPE_INT32 = 6;
+    SCALAR_TYPE_UINT32 = 7;
+    SCALAR_TYPE_INT64 = 8;
+    SCALAR_TYPE_UINT64 = 9;
+    SCALAR_TYPE_FLOAT32 = 10;
+    SCALAR_TYPE_FLOAT64 = 11;
+    // UTF-16 code unit
+    SCALAR_TYPE_CHAR16 = 12;
 }
 
 message ButtonValue {
