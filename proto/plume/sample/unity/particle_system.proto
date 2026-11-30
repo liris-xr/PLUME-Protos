@@ -21,11 +21,17 @@ message ParticleSystemUpdate {
     optional AssetIdentifier source = 2;
     // Sibling indices from the source prefab's root to the system's GameObject (e.g. "0/2"), "" for the root
     optional string source_path = 3;
-    // Scene system whose settings are exported with the bundle, for systems placed in a scene or copied from one:
-    // a copy named by its GUID in the prefab Assets/PLUME/Generated/ParticleSystems/<scene GUID>.prefab
-    optional ComponentIdentifier source_component = 4;
+    // Scene system whose settings are exported with the bundle, for systems placed in a scene or copied from one
+    optional ExportedSystem source_scene_system = 4;
     // Sub-emitters reference other systems: recorded as they are not kept by the exported settings
     optional SubEmitters sub_emitters = 5;
+
+    // The copy named <component_guid> in the prefab Assets/PLUME/Generated/ParticleSystems/<scene_guid>.prefab, both
+    // GUIDs as in the scene's GUID registry
+    message ExportedSystem {
+        string scene_guid = 1;
+        string component_guid = 2;
+    }
 
     message SubEmitters {
         repeated SubEmitter sub_emitters = 1;

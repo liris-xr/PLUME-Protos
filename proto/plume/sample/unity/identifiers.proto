@@ -3,10 +3,11 @@ syntax = "proto3";
 package plume.sample.unity;
 option csharp_namespace = "PLUME.Sample.Unity";
 
+// The scene of a game object is not part of its identity, as it moves between scenes: see GameObjectUpdate.scene.
 message GameObjectIdentifier {
+    reserved 3;
     string guid = 1;
     string transform_guid = 2;
-    SceneIdentifier scene = 3;
 }
 
 message ComponentIdentifier {
@@ -20,7 +21,10 @@ message AssetIdentifier {
 }
 
 message SceneIdentifier {
+    // The scene asset, the same in every record (e.g. to compare trials)
     string guid = 1;
     string name = 2;
     string asset_bundle_path = 3;
+    // The loaded instance of the scene in this record: a scene reloaded, or loaded twice, has a new one
+    int32 runtime_id = 4;
 }
