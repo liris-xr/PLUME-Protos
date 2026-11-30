@@ -31,7 +31,8 @@ message MaterialUpdate {
     repeated string disabled_keywords = 6;
 }
 
-// Values set on a renderer through Renderer.SetPropertyBlock. Replaces the previous block of the same index.
+// A full snapshot of the values set on a renderer through Renderer.SetPropertyBlock. Replaces the previous block
+// of the same material index (the key of the block).
 message RendererPropertyBlockUpdate {
     ComponentIdentifier component = 1;
     // Material index, -1 for the block applying to every material

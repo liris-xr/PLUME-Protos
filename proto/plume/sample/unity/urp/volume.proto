@@ -4,6 +4,8 @@ package plume.sample.unity.urp;
 option csharp_namespace = "PLUME.Sample.Unity.URP";
 
 import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/vector4.proto";
 
 message VolumeCreate {
     ComponentIdentifier component = 1;
@@ -21,13 +23,51 @@ message VolumeUpdate {
     optional float weight = 5;
     optional float priority = 6;
     optional AssetIdentifier shared_profile = 7;
+    optional bool enabled = 8;
+    // The profile instantiated for this volume (Volume.profile), see VolumeProfileCreate
+    optional AssetIdentifier profile = 9;
 
     message Colliders {
         repeated ComponentIdentifier ids = 1;
     }
 }
 
-message VolumeUpdateEnabled {
-    ComponentIdentifier component = 1;
-    bool enabled = 2;
+// A volume profile created at runtime (Volume.profile, Instantiate), which is not in the bundle.
+message VolumeProfileCreate {
+    // Runtime identifier, referenced by volumes like an asset
+    AssetIdentifier profile = 1;
+    // The profile it was copied from, if any
+    optional AssetIdentifier source = 2;
+}
+
+message VolumeProfileDestroy {
+    AssetIdentifier profile = 1;
+}
+
+// A volume component (override) of a runtime profile. Added to the profile if missing.
+message VolumeComponentUpdate {
+    AssetIdentifier profile = 1;
+    // Full name of the VolumeComponent type
+    string type = 2;
+    optional bool active = 3;
+    // Parameters whose value or override state changed (all of them when first recorded)
+    repeated VolumeParameter parameters = 4;
+}
+
+message VolumeParameter {
+    // Name of the parameter field
+    string name = 1;
+    bool override_state = 2;
+
+    oneof value {
+        float float_value = 3;
+        // Ints and enums
+        int32 int_value = 4;
+        bool bool_value = 5;
+        common.Color color_value = 6;
+        // Vector2, Vector3 and Vector4 parameters
+        common.Vector4 vector_value = 7;
+        // Textures and other objects
+        AssetIdentifier object_value = 8;
+    }
 }

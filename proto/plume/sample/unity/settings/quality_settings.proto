@@ -7,7 +7,8 @@ import "plume/sample/unity/identifiers.proto";
 
 // Corresponds to the properties of a quality level defined in Project Settings > Quality
 message QualitySettingsUpdate {
-    string name = 1;
+    optional string name = 1;
     optional AssetIdentifier render_pipeline_asset = 2;
-    // TODO: add other properties (ie. antialiasing, particles settings, terrain settings, etc.)
+    // Index of the quality level in Project Settings > Quality
+    optional int32 level = 3;
 }

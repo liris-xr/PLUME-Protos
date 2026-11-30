@@ -8,4 +8,6 @@ import "google/protobuf/any.proto";
 message Frame {
     int32 frame_number = 1;
     repeated google.protobuf.Any data = 2;
+    // Holds the creation and full state of every live object: a reader can start from it (see RecordMetrics.keyframes)
+    bool keyframe = 3;
 }
