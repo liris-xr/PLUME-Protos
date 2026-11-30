@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+// Time steps of the application frames since the previous recorded frame (frames can be recorded at a lower rate):
+// simulations (particles, visual effects) replay with the same steps.
+message TimeUpdate {
+    repeated float delta_times = 1 [packed = true];
+    repeated float unscaled_delta_times = 2 [packed = true];
+    optional float time_scale = 3;
+}
