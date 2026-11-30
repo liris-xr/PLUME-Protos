@@ -12,6 +12,7 @@ message InputAction {
     repeated string binding_paths = 2;
     InputActionType type = 3;
 
+    // The value of the control that performed the action
     oneof value {
         bool boolean = 4;
         int32 integer = 5;
@@ -20,10 +21,18 @@ message InputAction {
         common.Vector2 vector2 = 8;
         common.Vector3 vector3 = 9;
         common.Quaternion quaternion = 10;
-        ButtonValue button = 11;
         // A value of a type that the fields above do not represent (e.g. an XR pose)
         RawValue raw = 12;
     }
+
+    // Set for a button action
+    ButtonState button = 11;
+}
+
+// How a button action interprets its value.
+message ButtonState {
+    bool pressed = 1;
+    float press_point = 2;
 }
 
 // A value stored as its memory bytes, decoded with the RawValueLayout of its type.
@@ -50,6 +59,20 @@ message RawValueField {
     ScalarType type = 3;
     // Number of consecutive elements: 1, or the length of a fixed-size buffer
     uint32 count = 4;
+    // Set for an enum field
+    EnumDescription enumeration = 5;
+}
+
+message EnumDescription {
+    // Whether a value combines members (C# [Flags])
+    bool flags = 1;
+    repeated EnumMember members = 2;
+}
+
+message EnumMember {
+    string name = 1;
+    // The member's bits, as an int64 even for unsigned enums
+    int64 value = 2;
 }
 
 enum ScalarType {
@@ -67,12 +90,6 @@ enum ScalarType {
     SCALAR_TYPE_FLOAT64 = 11;
     // UTF-16 code unit
     SCALAR_TYPE_CHAR16 = 12;
-}
-
-message ButtonValue {
-    bool boolean = 1;
-    float float = 2;
-    float threshold = 3;
 }
 
 enum InputActionType {
