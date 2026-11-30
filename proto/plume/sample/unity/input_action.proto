@@ -28,7 +28,9 @@ message InputAction {
     ButtonState button = 11;
 }
 
-// How a button action interprets its value.
+// The button state of the action, as Unity's InputAction.IsPressed: pressed once its actuation (the magnitude of the
+// control, or of the composite) reaches press_point, until it falls back to the release threshold. Interactions (e.g.
+// Press, Hold) decide when the action performs with their own thresholds, which do not change this state.
 message ButtonState {
     bool pressed = 1;
     float press_point = 2;
