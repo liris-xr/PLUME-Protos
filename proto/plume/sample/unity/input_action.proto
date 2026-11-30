@@ -11,6 +11,7 @@ message InputAction {
 	string name = 1;
     repeated string binding_paths = 2;
     InputActionType type = 3;
+    InputActionPhase phase = 13;
 
     // The value of the control that performed the action
     oneof value {
@@ -90,6 +91,14 @@ enum ScalarType {
     SCALAR_TYPE_FLOAT64 = 11;
     // UTF-16 code unit
     SCALAR_TYPE_CHAR16 = 12;
+}
+
+// The callback of the action that the sample records, e.g. CANCELED when a button is released.
+enum InputActionPhase {
+    INPUT_ACTION_PHASE_UNSPECIFIED = 0;
+    INPUT_ACTION_PHASE_STARTED = 1;
+    INPUT_ACTION_PHASE_PERFORMED = 2;
+    INPUT_ACTION_PHASE_CANCELED = 3;
 }
 
 enum InputActionType {
