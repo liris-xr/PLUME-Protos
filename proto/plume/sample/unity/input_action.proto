@@ -26,15 +26,13 @@ message InputAction {
         RawValue raw = 12;
     }
 
-    ButtonState button = 11;
-}
+    reserved 11;
 
-// The button state of the action, as Unity's InputAction.IsPressed: pressed once its actuation (the magnitude of the
-// control, or of the composite) reaches press_point, until it falls back to the release threshold. Interactions (e.g.
-// Press, Hold) decide when the action performs with their own thresholds, which do not change this state.
-message ButtonState {
-    bool pressed = 1;
-    float press_point = 2;
+    // Set for a button action: the actuation (magnitude of the control, or of the composite) at which it is pressed.
+    // Without interactions, a button action is pressed from PERFORMED until the next STARTED (actuation back to the
+    // release threshold) or CANCELED, as Unity's InputAction.IsPressed. Interactions (e.g. Press, Hold) perform with
+    // their own thresholds.
+    optional float press_point = 14;
 }
 
 // A value stored as its memory bytes, decoded with the RawValueLayout of its type.
