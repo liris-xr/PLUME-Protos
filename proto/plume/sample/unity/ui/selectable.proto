@@ -5,8 +5,7 @@ option csharp_namespace = "PLUME.Sample.Unity.UI";
 
 import "plume/sample/unity/identifiers.proto";
 
-// Shared by every Selectable-derived component (Button, Toggle, Slider, Scrollbar, Dropdown, InputField, their TMP
-// variants and custom Selectables). The component identifier points at the concrete component.
+// Shared by every Selectable-derived component. The component identifier points at the concrete component.
 
 message SelectableCreate {
     ComponentIdentifier component = 1;

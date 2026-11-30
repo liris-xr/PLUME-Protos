@@ -21,9 +21,8 @@ message InputFieldUpdate {
     ComponentIdentifier component = 1;
     optional string text = 2;
     optional bool is_focused = 3;
-    // Caret (selection focus) and selection anchor positions, as indices in the text string (which, for
-    // TMP_InputField, may contain rich text tags). The selection spans from the anchor to the caret, the caret is
-    // shown when they are equal.
+    // Indices in the text string (with rich text tags for TMP_InputField). The selection spans from the anchor to
+    // the caret, the caret is shown when they are equal.
     optional int32 caret_position = 4;
     optional int32 selection_anchor_position = 5;
     // Color of the caret as displayed (the text color unless a custom caret color is set)
