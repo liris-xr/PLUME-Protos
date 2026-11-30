@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/unity/line_renderer.proto";
+import "plume/sample/common/animation_curve.proto";
+import "plume/sample/common/color.proto";
+import "plume/sample/common/vector2.proto";
+
+message TrailRendererCreate {
+    ComponentIdentifier component = 1;
+}
+
+message TrailRendererDestroy {
+    ComponentIdentifier component = 1;
+}
+
+// Trail points, recorded apart from TrailRendererUpdate as they change every frame while the trail moves.
+message TrailRendererPositionsUpdate {
+    ComponentIdentifier component = 1;
+    // x, y, z triplets, in world space
+    repeated float positions = 2 [packed = true];
+}
+
+message TrailRendererUpdate {
+    ComponentIdentifier component = 1;
+    optional bool emitting = 2;
+    optional float time = 3;
+    optional float min_vertex_distance = 4;
+    optional common.AnimationCurve width_curve = 5;
+    optional float width_multiplier = 6;
+    optional common.ColorGradient color = 7;
+    optional int32 corner_vertices = 8;
+    optional int32 end_cap_vertices = 9;
+    optional Alignment alignment = 10;
+    optional TextureMode texture_mode = 11;
+    optional common.Vector2 texture_scale = 12;
+    optional float shadow_bias = 13;
+    optional bool generate_lighting_data = 14;
+    optional MaskInteraction mask_interaction = 15;
+}
