@@ -4,6 +4,7 @@ package plume.sample.unity.ui;
 option csharp_namespace = "PLUME.Sample.Unity.UI";
 
 import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/color.proto";
 
 // Shared by UnityEngine.UI.InputField and TMPro.TMP_InputField
 
@@ -20,6 +21,19 @@ message InputFieldUpdate {
     ComponentIdentifier component = 1;
     optional string text = 2;
     optional bool is_focused = 3;
+    // Caret (selection focus) and selection anchor positions, as indices in the text string (which, for
+    // TMP_InputField, may contain rich text tags). The selection spans from the anchor to the caret, the caret is
+    // shown when they are equal.
+    optional int32 caret_position = 4;
+    optional int32 selection_anchor_position = 5;
+    // Color of the caret as displayed (the text color unless a custom caret color is set)
+    optional common.Color caret_color = 6;
+    optional common.Color selection_color = 7;
+    optional int32 caret_width = 8;
+    // Text component the caret and selection are drawn over
+    optional ComponentIdentifier text_component = 9;
+    // Blinks per second, 0 for a caret that does not blink. Blinking restarts when the caret moves.
+    optional float caret_blink_rate = 10;
 }
 
 // Emitted when the field's onEndEdit event is invoked
