@@ -8,6 +8,8 @@ import "plume/sample/unity/identifiers.proto";
 message LightmapsUpdate {
     LightmapsMode lightmaps_mode = 1;
     repeated LightmapData lightmaps_data = 2;
+    // Baked light probes of the loaded scenes
+    optional AssetIdentifier light_probes = 3;
 }
 
 message LightmapData {
