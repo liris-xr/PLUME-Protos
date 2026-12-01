@@ -17,6 +17,7 @@ message AnimatorDestroy {
 // components it animates.
 message AnimatorUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 6;
     optional AssetIdentifier controller = 2;
     optional float speed = 3;
     // Parameters whose value changed (all of them when the animator starts being recorded)

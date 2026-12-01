@@ -24,6 +24,12 @@ message TextMeshProDestroy {
     ComponentIdentifier component = 1;
 }
 
+// The 3D text's own state: the UI text's enabled is in GraphicUpdate.
+message TextMeshProUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+}
+
 message TMPTextUpdate {
     ComponentIdentifier component = 1;
     optional string text = 2;

@@ -16,6 +16,7 @@ message CanvasScalerDestroy {
 
 message CanvasScalerUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 12;
     optional ScaleMode ui_scale_mode = 2;
     optional float reference_pixels_per_unit = 3;
     optional float scale_factor = 4;

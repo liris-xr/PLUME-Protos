@@ -17,6 +17,7 @@ message HDAdditionalCameraDataDestroy {
 // Mirrors UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData.
 message HDAdditionalCameraDataUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 18;
     optional HDClearColorMode clear_color_mode = 2;
     optional common.Color background_color_hdr = 3;
     optional bool clear_depth = 4;
