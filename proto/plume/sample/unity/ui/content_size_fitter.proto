@@ -15,6 +15,7 @@ message ContentSizeFitterDestroy {
 
 message ContentSizeFitterUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 4;
     optional FitMode horizontal_fit = 2;
     optional FitMode vertical_fit = 3;
 }

@@ -18,6 +18,7 @@ message HDAdditionalReflectionDataDestroy {
 // textures and volumes from here, not from the core ReflectionProbe component.
 message HDAdditionalReflectionDataUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 12;
     optional ProbeMode mode = 2;
     optional AssetIdentifier baked_texture = 3;
     optional AssetIdentifier custom_texture = 4;
@@ -55,6 +56,7 @@ message ReflectionProxyVolumeDestroy {
 
 message ReflectionProxyVolumeUpdate {
     ComponentIdentifier component = 1;
+    optional bool enabled = 5;
     optional ProxyShape shape = 2;
     optional common.Vector3 box_size = 3;
     optional float sphere_radius = 4;
