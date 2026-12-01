@@ -16,4 +16,12 @@ message XRBaseInteractableDestroy {
 message XRBaseInteractableUpdate {
     ComponentIdentifier component = 1;
     optional bool enabled = 2;
+    // The interactors currently hovering and selecting it, in the order they started: when present, the whole set.
+    // Recorded when they change and at every keyframe, the hover and select events being recorded separately.
+    optional Interactors hovering = 3;
+    optional Interactors selecting = 4;
+
+    message Interactors {
+        repeated ComponentIdentifier ids = 1;
+    }
 }
