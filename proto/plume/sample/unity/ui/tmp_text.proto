@@ -15,6 +15,15 @@ message TMPTextDestroy {
     ComponentIdentifier component = 1;
 }
 
+// A 3D TextMeshPro (not in a canvas). Its text is recorded as a TMPTextUpdate.
+message TextMeshProCreate {
+    ComponentIdentifier component = 1;
+}
+
+message TextMeshProDestroy {
+    ComponentIdentifier component = 1;
+}
+
 message TMPTextUpdate {
     ComponentIdentifier component = 1;
     optional string text = 2;

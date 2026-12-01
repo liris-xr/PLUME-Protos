@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+import "plume/sample/common/bounds.proto";
+
+// A mesh created at runtime (MeshFilter.mesh, new Mesh, Instantiate), which is not in the bundle.
+message MeshCreate {
+    // Runtime identifier, referenced by mesh filters and skinned mesh renderers like an asset
+    AssetIdentifier mesh = 1;
+    // The mesh it was copied from, if any: its data until a MeshUpdate replaces it
+    optional AssetIdentifier source = 2;
+}
+
+message MeshDestroy {
+    AssetIdentifier mesh = 1;
+}
+
+// The whole data of a runtime mesh, replacing the previous one.
+message MeshUpdate {
+    AssetIdentifier mesh = 1;
+    // Interleaved x, y, z
+    repeated float vertices = 2;
+    // Interleaved x, y, z, empty if none
+    repeated float normals = 3;
+    // Interleaved x, y, z, w, empty if none
+    repeated float tangents = 4;
+    // Interleaved r, g, b, a, empty if none
+    repeated float colors = 5;
+    repeated UVChannel uvs = 6;
+    repeated SubMesh sub_meshes = 7;
+    common.Bounds bounds = 8;
+
+    message UVChannel {
+        int32 channel = 1;
+        // Components per vertex (2 to 4)
+        int32 dimension = 2;
+        repeated float values = 3;
+    }
+
+    message SubMesh {
+        // MeshTopology
+        int32 topology = 1;
+        repeated uint32 indices = 2;
+    }
+}

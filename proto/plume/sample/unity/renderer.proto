@@ -8,6 +8,17 @@ import "plume/sample/unity/rendering.proto";
 import "plume/sample/common/bounds.proto";
 import "plume/sample/common/vector4.proto";
 
+// A renderer of a type no other sample creates (e.g. the renderer of a particle system or a visual effect).
+message RendererCreate {
+    ComponentIdentifier component = 1;
+    // Full name of the renderer type
+    string type = 2;
+}
+
+message RendererDestroy {
+    ComponentIdentifier component = 1;
+}
+
 message RendererUpdate {
     ComponentIdentifier component = 1;
     

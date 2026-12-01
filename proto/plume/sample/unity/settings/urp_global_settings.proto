@@ -7,6 +7,6 @@ import "plume/sample/unity/identifiers.proto";
 
 // Corresponds to the properties of a quality level defined in Project Settings > Graphics > URP Global Settings
 message URPGlobalSettingsUpdate {
-    string name = 1;
+    optional string name = 1;
     optional AssetIdentifier settings_asset = 2;
 }

@@ -21,7 +21,16 @@ message RecordMetadata {
 }
 
 message RecordMetrics {
+    reserved 3;
     bool is_sequential = 1;
     uint64 duration = 2;
-    uint64 n_samples = 3;
+    // In file order. Each one starts an LZ4 frame of the record file, which can be decoded from its offset.
+    repeated Keyframe keyframes = 4;
+}
+
+message Keyframe {
+    uint64 timestamp = 1;
+    int32 frame_number = 2;
+    // Offset in the record file of the LZ4 frame starting with the keyframe
+    uint64 offset = 3;
 }

@@ -14,6 +14,38 @@ message AudioSourceDestroy {
     ComponentIdentifier component = 1;
 }
 
+// Playback commands, which the state cannot tell apart (e.g. a clip played and stopped between two polls).
+message AudioSourceEvent {
+    ComponentIdentifier component = 1;
+
+    oneof event {
+        Play play = 2;
+        Stop stop = 3;
+        Pause pause = 4;
+        UnPause un_pause = 5;
+        PlayOneShot play_one_shot = 6;
+    }
+
+    message Play {
+        // Delay in seconds before playing
+        double delay = 1;
+    }
+
+    message Stop {
+    }
+
+    message Pause {
+    }
+
+    message UnPause {
+    }
+
+    message PlayOneShot {
+        AssetIdentifier clip = 1;
+        float volume_scale = 2;
+    }
+}
+
 message AudioSourceUpdate {
     ComponentIdentifier component = 1;
     optional AssetIdentifier audio_clip = 2;
@@ -33,4 +65,9 @@ message AudioSourceUpdate {
     optional float doppler_level = 16;
     optional common.AnimationCurve spread = 17;
     optional common.AnimationCurve volume_rolloff = 18;
+    optional bool loop = 19;
+    // AudioRolloffMode
+    optional int32 rolloff_mode = 20;
+    optional float min_distance = 21;
+    optional float max_distance = 22;
 }

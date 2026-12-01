@@ -5,6 +5,14 @@ option csharp_namespace = "PLUME.Sample.Unity";
 
 import "plume/sample/unity/identifiers.proto";
 
+message AnimatorCreate {
+    ComponentIdentifier component = 1;
+}
+
+message AnimatorDestroy {
+    ComponentIdentifier component = 1;
+}
+
 // What an Animator does, for analysis: its effects (transforms, blend shapes, properties) are recorded by the
 // components it animates.
 message AnimatorUpdate {

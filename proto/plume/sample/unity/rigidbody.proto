@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/identifiers.proto";
+
+message RigidbodyCreate {
+    ComponentIdentifier component = 1;
+}
+
+message RigidbodyDestroy {
+    ComponentIdentifier component = 1;
+}
+
+// Its motion is recorded by its transform.
+message RigidbodyUpdate {
+    ComponentIdentifier component = 1;
+    optional float mass = 2;
+    optional float drag = 3;
+    optional float angular_drag = 4;
+    optional bool use_gravity = 5;
+    optional bool is_kinematic = 6;
+    optional bool detect_collisions = 7;
+    // RigidbodyConstraints flags
+    optional int32 constraints = 8;
+    // RigidbodyInterpolation
+    optional int32 interpolation = 9;
+    // CollisionDetectionMode
+    optional int32 collision_detection_mode = 10;
+}
