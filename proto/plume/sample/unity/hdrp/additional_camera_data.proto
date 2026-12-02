@@ -35,6 +35,16 @@ message HDAdditionalCameraDataUpdate {
     optional int32 iso = 15;
     optional float shutter_speed = 16;
     optional float aperture = 17;
+    // The frame settings the camera rendered with: HDRP's defaults for cameras, with the camera's custom ones over
+    // them. Unset until the camera renders.
+    HDFrameSettings frame_settings = 19;
+}
+
+// Whether each HDRP frame setting is enabled: bit i is the FrameSettingsField of value i, 0-63 in the low word and
+// 64-127 in the high one.
+message HDFrameSettings {
+    fixed64 enabled_low = 1;
+    fixed64 enabled_high = 2;
 }
 
 enum HDClearColorMode {
