@@ -3,21 +3,45 @@ syntax = "proto3";
 package plume.sample.unity;
 option csharp_namespace = "PLUME.Sample.Unity";
 
+// Game objects, components and assets are referred to by an id of the record, a few bytes instead of their GUIDs. Each
+// id is declared once (GameObjectDeclaration, ComponentDeclaration, AssetDeclaration) before it is first used, as a
+// timeless sample, which is written again at the start of every keyframe segment: a reader starting at any keyframe
+// knows every id used from there. Ids are numbered per kind from 1; 0 is none (e.g. no parent).
+
 // The scene of a game object is not part of its identity, as it moves between scenes: see GameObjectUpdate.scene.
 message GameObjectIdentifier {
-    reserved 3;
-    string guid = 1;
-    string transform_guid = 2;
+    reserved 1, 2, 3;
+    uint32 id = 4;
 }
 
 message ComponentIdentifier {
-    string guid = 1;
-    GameObjectIdentifier game_object = 2;
+    reserved 1, 2;
+    uint32 id = 3;
 }
 
 message AssetIdentifier {
-    string guid = 1;
-    string asset_bundle_path = 2;
+    reserved 1, 2;
+    uint32 id = 3;
+}
+
+message GameObjectDeclaration {
+    uint32 id = 1;
+    string guid = 2;
+    // The game object's transform, which has no ComponentDeclaration of its own when only the game object is used.
+    string transform_guid = 3;
+}
+
+message ComponentDeclaration {
+    uint32 id = 1;
+    string guid = 2;
+    // Declared before the component.
+    GameObjectIdentifier game_object = 3;
+}
+
+message AssetDeclaration {
+    uint32 id = 1;
+    string guid = 2;
+    string asset_bundle_path = 3;
 }
 
 message SceneIdentifier {
