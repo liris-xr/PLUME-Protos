@@ -20,6 +20,19 @@ message StreamClose {
     string stream_id = 1;
 }
 
+// Clock offset applied to the timestamps of a stream's samples, recorded when it changes (liblsl's time correction,
+// re-estimated over time). Timestamped as the first sample using it: the samples of the stream from this timestamp
+// on, until its next offset, were timestamped with it. Subtracted from their timestamps (in seconds), it gives back
+// the stream's own LSL timestamps minus the recorder's LSL time at the start of the record, e.g. for XDF ClockOffset
+// chunks.
+message StreamClockOffset {
+    // Unique identifier of the stream used by the recorder
+    string stream_id = 1;
+
+    // Offset, in seconds, added to the stream's LSL timestamps to map them to the recorder's LSL clock.
+    double offset = 2;
+}
+
 message StreamSample {
     // Unique identifier of the stream used by the recorder
     // To get the session id, uid and source id, use the xml_header
