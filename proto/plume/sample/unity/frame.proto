@@ -10,4 +10,7 @@ message Frame {
     repeated google.protobuf.Any data = 2;
     // Holds the creation and full state of every live object: a reader can start from it (see RecordMetrics.keyframes)
     bool keyframe = 3;
+    // A keyframe holding nothing but that state, just after the frame of the same number holding its changes: a reader
+    // playing the record through skips it, a reader starting from it plays it.
+    bool snapshot = 4;
 }
