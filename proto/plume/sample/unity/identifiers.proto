@@ -44,6 +44,13 @@ message AssetDeclaration {
     string asset_bundle_path = 3;
 }
 
+// In a keyframe: an asset's data, written once in the frame at the given time rather than repeated in every keyframe.
+// That frame's samples whose first field is the asset (e.g. MeshUpdate) hold it.
+message AssetDataReference {
+    AssetIdentifier asset = 1;
+    uint64 time = 2;
+}
+
 message SceneIdentifier {
     // The scene asset, the same in every record (e.g. to compare trials)
     string guid = 1;
