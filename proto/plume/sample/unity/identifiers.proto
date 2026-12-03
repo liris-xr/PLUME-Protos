@@ -40,8 +40,11 @@ message ComponentDeclaration {
 
 message AssetDeclaration {
     uint32 id = 1;
+    // The asset's file, shared by its sub-assets (e.g. the meshes of a model)
     string guid = 2;
     string asset_bundle_path = 3;
+    // The asset within its file (Unity's local file id), 0 if unknown: with the GUID, its address in the bundle
+    int64 local_file_id = 4;
 }
 
 // In a keyframe: an asset's data, written once in the frame at the given time rather than repeated in every keyframe.
