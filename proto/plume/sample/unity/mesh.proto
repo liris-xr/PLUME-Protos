@@ -18,7 +18,7 @@ message MeshDestroy {
     AssetIdentifier mesh = 1;
 }
 
-// The whole data of a runtime mesh, replacing the previous one.
+// The data of a runtime mesh, replacing the previous one: whole, or only what changed since the previous update.
 message MeshUpdate {
     AssetIdentifier mesh = 1;
     // Interleaved x, y, z
@@ -40,6 +40,9 @@ message MeshUpdate {
     // Interleaved 4x4 matrices, column-major, one per bone
     repeated float bind_poses = 12;
     repeated BlendShape blend_shapes = 13;
+    // The numbers of the fields above whose data is unchanged since the previous update, left out: none for the whole
+    // data, as in keyframes. The skinning fields (9 to 11) are kept or sent together.
+    repeated int32 unchanged_fields = 14;
 
     message UVChannel {
         int32 channel = 1;
