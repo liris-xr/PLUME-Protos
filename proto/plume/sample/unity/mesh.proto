@@ -32,6 +32,14 @@ message MeshUpdate {
     repeated UVChannel uvs = 6;
     repeated SubMesh sub_meshes = 7;
     common.Bounds bounds = 8;
+    // Per vertex, the number of its bone weights, empty if none
+    repeated uint32 bones_per_vertex = 9;
+    // The bone weights of each vertex in turn
+    repeated uint32 bone_indices = 10;
+    repeated float bone_weights = 11;
+    // Interleaved 4x4 matrices, column-major, one per bone
+    repeated float bind_poses = 12;
+    repeated BlendShape blend_shapes = 13;
 
     message UVChannel {
         int32 channel = 1;
@@ -44,5 +52,20 @@ message MeshUpdate {
         // MeshTopology
         int32 topology = 1;
         repeated uint32 indices = 2;
+    }
+
+    message BlendShape {
+        string name = 1;
+        repeated Frame frames = 2;
+
+        message Frame {
+            float weight = 1;
+            // The vertices the frame moves, the others having zero deltas
+            repeated uint32 indices = 2;
+            // Per vertex moved, interleaved x, y, z, each empty if all zero
+            repeated float delta_vertices = 3;
+            repeated float delta_normals = 4;
+            repeated float delta_tangents = 5;
+        }
     }
 }
