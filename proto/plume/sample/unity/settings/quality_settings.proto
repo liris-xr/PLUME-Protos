@@ -11,4 +11,7 @@ message QualitySettingsUpdate {
     optional AssetIdentifier render_pipeline_asset = 2;
     // Index of the quality level in Project Settings > Quality
     optional int32 level = 3;
+    // The number of vertical syncs between frames (QualitySettings.vSyncCount), 0 when not synced. Ignored when XR
+    // runs: its SDK sets the frame rate.
+    optional int32 v_sync_count = 4;
 }

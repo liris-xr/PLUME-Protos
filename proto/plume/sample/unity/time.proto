@@ -9,4 +9,8 @@ message TimeUpdate {
     repeated float delta_times = 1 [packed = true];
     repeated float unscaled_delta_times = 2 [packed = true];
     optional float time_scale = 3;
+    // The time step of the physics and FixedUpdate (Time.fixedDeltaTime)
+    optional float fixed_delta_time = 4;
+    // Application.targetFrameRate, -1 for the platform's default. Ignored when vSyncCount is set or XR runs.
+    optional int32 target_frame_rate = 5;
 }
