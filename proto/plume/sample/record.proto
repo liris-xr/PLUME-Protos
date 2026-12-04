@@ -33,6 +33,9 @@ message ApplicationInfo {
     string platform = 4;
     // "IL2CPP" or "Mono", empty if unknown
     string scripting_backend = 5;
+    // Whether the Input System's test framework (Unity.InputSystem.TestFramework) was loaded when the recording
+    // started: its test runtime reports devices as if the runtime did (InputDevice.native).
+    bool input_test_framework = 6;
 }
 
 // The system running the application, as UnityEngine.SystemInfo describes it: never the name of the machine or of its
