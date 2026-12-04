@@ -35,6 +35,39 @@ message InputAction {
     optional float press_point = 14;
 }
 
+// The controls that an action's bindings resolve to (InputAction.controls). Recorded when the action starts being
+// recorded, when they change (e.g. a device is added or removed) and again at each keyframe.
+message InputActionControls {
+    // The action's name, as InputAction.name
+    string action = 1;
+    repeated InputActionControl controls = 2;
+}
+
+message InputActionControl {
+    // e.g. "/EyeGaze/pose/position"
+    string path = 1;
+    // Index in the action's binding_paths of the binding that resolves to the control: for a composite (e.g. a
+    // fallback reading its first part bound to a control), the index of the part.
+    uint32 binding_index = 2;
+    // InputDevice.id of the control's device
+    uint32 device = 3;
+    ControlSpace space = 4;
+    // The name of the composite part that the binding is, e.g. "first" for the first part of a fallback composite of
+    // the XR Interaction Toolkit, which reads its first part bound to a control; empty outside a composite.
+    string part = 5;
+}
+
+// The space that a control's value (a position, a rotation or a pose) is in.
+enum ControlSpace {
+    // Not known: e.g. a control of a device created by a script, or a control without position or rotation.
+    CONTROL_SPACE_UNKNOWN = 0;
+    // The XR tracking space, set by the tracking origin (XRSettingsUpdate.tracking_origin_mode), as Unity's XR input
+    // gives every pose: a position, rotation or pose of a device that the XR runtime reported (InputDevice.native),
+    // whose layout is based on an XR one: "XRHMD", "XRController" or "OpenXRDevice" (of the OpenXR plugin's devices,
+    // e.g. "EyeGaze").
+    CONTROL_SPACE_TRACKING = 1;
+}
+
 // A value stored as its memory bytes, decoded with the RawValueLayout of its type.
 message RawValue {
     // Full name of the value's C# type, e.g. "UnityEngine.InputSystem.XR.PoseState"

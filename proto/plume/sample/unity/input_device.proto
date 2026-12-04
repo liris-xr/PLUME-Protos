@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+// A device of the Input System. Recorded whole when the recording starts, when the device is added, removed,
+// reconnected or its usages change, and again at each keyframe while it is connected.
+message InputDevice {
+    // The Input System's id of the device (InputDevice.deviceId), never reused in the application's run: a reconnected
+    // device gets a new one. The controls of InputActionControls refer to it.
+    uint32 id = 1;
+    // False once the device is removed or disconnected.
+    bool connected = 2;
+    // The layout the device was created from, e.g. "EyeGaze", "Keyboard"
+    string layout = 3;
+    // The layouts that it is based on, from the closest, e.g. "XRHMD", "TrackedDevice"
+    repeated string base_layouts = 4;
+    // Whether the runtime reported the device (InputDevice.native), rather than a script created it, e.g. a simulator
+    bool native = 5;
+
+    // Of the device's description (InputDeviceDescription), without its serial number.
+    string interface_name = 6;
+    string product = 7;
+    string manufacturer = 8;
+    string version = 9;
+
+    // e.g. "LeftHand"
+    repeated string usages = 10;
+    // For a device of Unity's XR input (interface "XRInputV1"): the characteristics of the XR device it stands for
+    // (UnityEngine.XR.InputDevice.characteristics), as its description reports them.
+    repeated XRDeviceCharacteristic xr_characteristics = 11;
+}
+
+// Whether the XR runtime tracks the pose of one of its devices (InputTrackingState): those whose bound controls are in
+// the tracking space (see ControlSpace), with a tracking state of their own ("trackingState", e.g. of an HMD) or of
+// their pose ("pose/trackingState", e.g. of the eye gaze). An untracked pose's value is undefined. Recorded when the
+// recording starts or the device is added, when it changes (at the time of the input event) and at each keyframe.
+message InputDeviceTrackingState {
+    // InputDevice.id
+    uint32 device = 1;
+    bool position = 2;
+    bool rotation = 3;
+}
+
+// A flag of UnityEngine.XR.InputDeviceCharacteristics.
+enum XRDeviceCharacteristic {
+    XR_DEVICE_CHARACTERISTIC_NONE = 0;
+    XR_DEVICE_CHARACTERISTIC_HEAD_MOUNTED = 1;
+    XR_DEVICE_CHARACTERISTIC_CAMERA = 2;
+    XR_DEVICE_CHARACTERISTIC_HELD_IN_HAND = 4;
+    XR_DEVICE_CHARACTERISTIC_HAND_TRACKING = 8;
+    XR_DEVICE_CHARACTERISTIC_EYE_TRACKING = 16;
+    XR_DEVICE_CHARACTERISTIC_TRACKED_DEVICE = 32;
+    XR_DEVICE_CHARACTERISTIC_CONTROLLER = 64;
+    XR_DEVICE_CHARACTERISTIC_TRACKING_REFERENCE = 128;
+    XR_DEVICE_CHARACTERISTIC_LEFT = 256;
+    XR_DEVICE_CHARACTERISTIC_RIGHT = 512;
+    XR_DEVICE_CHARACTERISTIC_SIMULATED_6DOF = 1024;
+}
