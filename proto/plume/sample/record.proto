@@ -18,6 +18,44 @@ message RecordMetadata {
     google.protobuf.Timestamp start_time = 2;
     string name = 3;
     string extra_metadata = 4;
+    ApplicationInfo application = 5;
+    SystemInfo system = 6;
+}
+
+// The application recorded.
+message ApplicationInfo {
+    // Application.productName and Application.version, set in the Player settings
+    string product_name = 1;
+    string version = 2;
+    // e.g. "6000.3.29f1"
+    string unity_version = 3;
+    // Application.platform, e.g. "WindowsPlayer", "Android", "WindowsEditor"
+    string platform = 4;
+    // "IL2CPP" or "Mono", empty if unknown
+    string scripting_backend = 5;
+}
+
+// The system running the application, as UnityEngine.SystemInfo describes it: never the name of the machine or of its
+// user.
+message SystemInfo {
+    // e.g. "Windows 10 (10.0.19045) 64bit"
+    string operating_system = 1;
+    // The model, not the name, of the device, e.g. "Oculus Quest", "Precision 7560 (Dell Inc.)"
+    string device_model = 2;
+    string processor_type = 3;
+    int32 processor_count = 4;
+    // In MHz
+    int32 processor_frequency = 5;
+    // In MB
+    int32 system_memory_size = 6;
+    string graphics_device_name = 7;
+    string graphics_device_vendor = 8;
+    // The graphics API (UnityEngine.Rendering.GraphicsDeviceType), e.g. "Direct3D11", "Vulkan"
+    string graphics_device_type = 9;
+    // e.g. "Direct3D 11.0 [level 11.1]"
+    string graphics_device_version = 10;
+    // In MB
+    int32 graphics_memory_size = 11;
 }
 
 message RecordMetrics {

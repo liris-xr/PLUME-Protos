@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package plume.sample.unity.settings;
+option csharp_namespace = "PLUME.Sample.Unity.Settings";
+
+// The XR setup, while an XR display or input subsystem runs. Recorded whole at the start, at keyframes, when the XR
+// input subsystem updates its tracking origin, and when the rest changes, checked every second. Once XR stops, a last
+// update has every field empty.
+message XRSettingsUpdate {
+    // The type of the active loader of XR Plug-in Management, e.g. "UnityEngine.XR.OpenXR.OpenXRLoader"
+    string loader = 1;
+    // The id of the running XR display subsystem, e.g. "OpenXR Display"
+    string display_subsystem = 2;
+    // In Hz, 0 if the display subsystem does not give it
+    float display_refresh_rate = 3;
+    // Of each eye, in pixels (XRSettings.eyeTextureWidth and eyeTextureHeight)
+    uint32 eye_texture_width = 4;
+    uint32 eye_texture_height = 5;
+    // XRSettings.eyeTextureResolutionScale
+    float eye_texture_resolution_scale = 6;
+    StereoRenderingMode stereo_rendering_mode = 7;
+
+    // The tracking origin (XRInputSubsystem.GetTrackingOriginMode): the reference space of the poses of the XR devices.
+    TrackingOriginMode tracking_origin_mode = 8;
+    // The updates of the tracking origin (XRInputSubsystem.trackingOriginUpdated, e.g. a recenter) since XR or the
+    // recording started: each one moves the reference space, poses before and after it are not comparable.
+    uint32 tracking_origin_updates = 9;
+
+    // With the OpenXR plugin: the OpenXR runtime (OpenXRRuntime.name and version) and the extensions it enabled
+    string openxr_runtime_name = 10;
+    string openxr_runtime_version = 11;
+    repeated string openxr_extensions = 12;
+}
+
+enum StereoRenderingMode {
+    STEREO_RENDERING_MODE_MULTI_PASS = 0;
+    STEREO_RENDERING_MODE_UNSPECIFIED = -1;
+    STEREO_RENDERING_MODE_SINGLE_PASS = 1;
+    STEREO_RENDERING_MODE_SINGLE_PASS_INSTANCED = 2;
+    STEREO_RENDERING_MODE_SINGLE_PASS_MULTIVIEW = 3;
+}
+
+// A flag of UnityEngine.XR.TrackingOriginModeFlags.
+enum TrackingOriginMode {
+    TRACKING_ORIGIN_MODE_UNKNOWN = 0;
+    TRACKING_ORIGIN_MODE_DEVICE = 1;
+    TRACKING_ORIGIN_MODE_FLOOR = 2;
+    TRACKING_ORIGIN_MODE_TRACKING_REFERENCE = 4;
+    TRACKING_ORIGIN_MODE_UNBOUNDED = 8;
+}
