@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package plume.sample.unity.xr;
+option csharp_namespace = "PLUME.Sample.Unity.XR";
+
+import "plume/sample/unity/identifiers.proto";
+
+// The origin of an XR rig (Unity.XR.CoreUtils.XROrigin): the tracking space's anchor in the scene, whose camera floor
+// offset object holds the camera.
+message XROriginCreate {
+    ComponentIdentifier component = 1;
+}
+
+message XROriginDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message XROriginUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional ComponentIdentifier camera = 3;
+    optional GameObjectIdentifier camera_floor_offset_object = 4;
+    optional RequestedTrackingOriginMode requested_tracking_origin_mode = 5;
+    // The height of the camera floor offset object when the tracking origin is the device
+    optional float camera_y_offset = 6;
+}
+
+enum RequestedTrackingOriginMode {
+    REQUESTED_TRACKING_ORIGIN_MODE_NOT_SPECIFIED = 0;
+    REQUESTED_TRACKING_ORIGIN_MODE_UNSPECIFIED = -1;
+    REQUESTED_TRACKING_ORIGIN_MODE_DEVICE = 1;
+    REQUESTED_TRACKING_ORIGIN_MODE_FLOOR = 2;
+}

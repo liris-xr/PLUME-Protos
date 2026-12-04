@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package plume.sample.unity.xr;
+option csharp_namespace = "PLUME.Sample.Unity.XR";
+
+import "plume/sample/common/quaternion.proto";
+import "plume/sample/common/vector3.proto";
+import "plume/sample/unity/identifiers.proto";
+
+// A tracked pose driver of the Input System (UnityEngine.InputSystem.XR.TrackedPoseDriver): it sets the local pose of
+// its transform to the pose read from its inputs.
+message TrackedPoseDriverCreate {
+    ComponentIdentifier component = 1;
+}
+
+message TrackedPoseDriverDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message TrackedPoseDriverUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    optional TrackingType tracking_type = 3;
+    optional UpdateType update_type = 4;
+    optional bool ignore_tracking_state = 5;
+    InputBindingPaths position_input = 6;
+    InputBindingPaths rotation_input = 7;
+}
+
+// The effective paths of the bindings of an input action, e.g. "<XRHMD>/centerEyePosition".
+message InputBindingPaths {
+    repeated string paths = 1;
+}
+
+enum TrackingType {
+    TRACKING_TYPE_ROTATION_AND_POSITION = 0;
+    TRACKING_TYPE_UNSPECIFIED = -1;
+    TRACKING_TYPE_ROTATION_ONLY = 1;
+    TRACKING_TYPE_POSITION_ONLY = 2;
+}
+
+enum UpdateType {
+    UPDATE_TYPE_UPDATE_AND_BEFORE_RENDER = 0;
+    UPDATE_TYPE_UNSPECIFIED = -1;
+    UPDATE_TYPE_UPDATE = 1;
+    UPDATE_TYPE_BEFORE_RENDER = 2;
+}
+
+// A tracked pose driver of the XR Legacy Input Helpers (UnityEngine.SpatialTracking.TrackedPoseDriver).
+message LegacyTrackedPoseDriverCreate {
+    ComponentIdentifier component = 1;
+}
+
+message LegacyTrackedPoseDriverDestroy {
+    ComponentIdentifier component = 1;
+}
+
+message LegacyTrackedPoseDriverUpdate {
+    ComponentIdentifier component = 1;
+    optional bool enabled = 2;
+    // Whether the tracked pose is applied relative to the origin pose (UseRelativeTransform), which the driver caches
+    // from its transform's local pose.
+    optional bool use_relative_transform = 3;
+    optional common.Vector3 origin_position = 4;
+    optional common.Quaternion origin_rotation = 5;
+}
