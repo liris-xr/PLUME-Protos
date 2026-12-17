@@ -3,11 +3,26 @@ syntax = "proto3";
 package plume.sample.unity.settings;
 option csharp_namespace = "PLUME.Sample.Unity.Settings";
 
-// Corresponds to the properties of a quality level defined in Project Settings > Audio
+// The audio output configuration (AudioSettings.GetConfiguration) and the project audio settings
+// (Project Settings > Audio). Recorded whole at the start, at keyframes and when the configuration changes
+// (AudioSettings.OnAudioConfigurationChanged: the output device changed, or AudioSettings.Reset was called, which
+// stops every audio source).
 message AudioSettingsUpdate {
-    optional SpeakerMode speaker_mode = 1;
-    optional string spatializer_plugin_name = 2;
-    // TODO: Add more properties (ie. global volume, doppler factor, etc.)
+    SpeakerMode speaker_mode = 1;
+    // Output sample rate, in Hz
+    int32 sample_rate = 2;
+    // Size of the DSP buffer, in sample frames: the audio latency and the granularity of AudioSettings.dspTime
+    int32 dsp_buffer_size = 3;
+    // Maximum number of sources heard at once, the lowest priorities being virtualized (silent) beyond it
+    int32 real_voice_count = 4;
+    // Maximum number of sources tracked at once, the lowest priorities being stopped beyond it
+    int32 virtual_voice_count = 5;
+    // Empty for none
+    string spatializer_plugin_name = 6;
+    // Scales the Doppler effect of every source, 0 for none, 1 for the physical one
+    float doppler_factor = 7;
+    // Scales the distance attenuation of the logarithmic rolloff of every source, 1 for the physical one
+    float rolloff_scale = 8;
 }
 
 enum SpeakerMode {

@@ -6,6 +6,10 @@ option csharp_namespace = "PLUME.Sample.Unity";
 import "plume/sample/common/animation_curve.proto";
 import "plume/sample/unity/identifiers.proto";
 
+// The audio sources (UnityEngine.AudioSource) are recorded parametrically: their settings, and the playback commands
+// and seeks the application makes, so that a replay plays the same clips with the same parameters without the raw
+// audio. The listener mix itself is only recorded by the raw audio capture, off by default (see the recorder settings).
+
 message AudioSourceCreate {
     ComponentIdentifier component = 1;
 }
@@ -14,7 +18,13 @@ message AudioSourceDestroy {
     ComponentIdentifier component = 1;
 }
 
-// Playback commands, which the state cannot tell apart (e.g. a clip played and stopped between two polls).
+// Playback commands and seeks, which the polled state cannot tell apart (e.g. a clip played and stopped between two
+// polls, or restarted). Recorded at the record time of the call.
+//
+// Scheduled commands are given on the audio DSP clock (AudioSettings.dspTime, in seconds), which is not the record
+// clock. Each one also holds its delay: the DSP time it targets minus AudioSettings.dspTime at the call. The command
+// takes effect at the record time of the event plus that delay. The DSP clock advances by whole DSP buffers, so this
+// mapping is precise to about one buffer (see AudioSettingsUpdate.dsp_buffer_size).
 message AudioSourceEvent {
     ComponentIdentifier component = 1;
 
@@ -24,51 +34,141 @@ message AudioSourceEvent {
         Pause pause = 4;
         UnPause un_pause = 5;
         PlayOneShot play_one_shot = 6;
+        Seek seek = 7;
+        PlayScheduled play_scheduled = 8;
+        SetScheduledStartTime set_scheduled_start_time = 9;
+        SetScheduledEndTime set_scheduled_end_time = 10;
     }
 
+    // Play() or PlayDelayed(delay): plays the clip from the start, after the delay.
     message Play {
-        // Delay in seconds before playing
+        // In seconds after the event
         double delay = 1;
     }
 
+    // Stop(): stops the clip and rewinds it.
     message Stop {
     }
 
+    // Pause(): pauses the clip, keeping its position.
     message Pause {
     }
 
+    // UnPause(): resumes a paused clip from its position.
     message UnPause {
     }
 
+    // PlayOneShot(clip, volumeScale): plays the clip once over what the source plays, with the source's settings.
     message PlayOneShot {
         AssetIdentifier clip = 1;
+        // Multiplies the source's volume, in [0, 1]
         float volume_scale = 2;
+    }
+
+    // The application set the playback position (AudioSource.time or AudioSource.timeSamples).
+    message Seek {
+        // The position set, in samples of the clip (AudioClip.frequency per second), as the source took it
+        // (AudioSource.timeSamples read back)
+        int32 time_samples = 1;
+    }
+
+    // PlayScheduled(time): plays the clip from the start at a DSP time.
+    message PlayScheduled {
+        // On the DSP clock, in seconds
+        double dsp_time = 1;
+        // In seconds after the event, negative if the DSP time had passed
+        double delay = 2;
+    }
+
+    // SetScheduledStartTime(time): changes the DSP time a scheduled play starts at.
+    message SetScheduledStartTime {
+        // On the DSP clock, in seconds
+        double dsp_time = 1;
+        // In seconds after the event, negative if the DSP time had passed
+        double delay = 2;
+    }
+
+    // SetScheduledEndTime(time): stops the clip at a DSP time.
+    message SetScheduledEndTime {
+        // On the DSP clock, in seconds
+        double dsp_time = 1;
+        // In seconds after the event, negative if the DSP time had passed
+        double delay = 2;
     }
 }
 
+// The settings of an audio source, and whether it plays. Each field is only set when it changed since the last update
+// of the source; the first update of a source sets every field.
 message AudioSourceUpdate {
     ComponentIdentifier component = 1;
-    optional bool enabled = 23;
-    optional AssetIdentifier audio_clip = 2;
-    optional AssetIdentifier audio_mixer_group = 3;
-    optional bool is_playing = 4;
-    optional int32 time_samples = 5;
-    optional bool mute = 6;
-    optional bool bypass_effects = 7;
-    optional bool bypass_listener_effects = 8;
-    optional bool bypass_reverb_zones = 9;
-    optional int32 priority = 10;
-    optional float volume = 11;
-    optional float pitch = 12;
-    optional float stereo_pan = 13;
-    optional common.AnimationCurve spatial_blend = 14;
-    optional common.AnimationCurve reverb_zone_mix = 15;
-    optional float doppler_level = 16;
-    optional common.AnimationCurve spread = 17;
-    optional common.AnimationCurve volume_rolloff = 18;
-    optional bool loop = 19;
-    // AudioRolloffMode
-    optional int32 rolloff_mode = 20;
-    optional float min_distance = 21;
-    optional float max_distance = 22;
+    optional bool enabled = 2;
+    // The clip played by Play and PlayScheduled
+    optional AssetIdentifier audio_clip = 3;
+    // The mixer group the source outputs to, none for the listener directly
+    optional AssetIdentifier audio_mixer_group = 4;
+    // Whether the source plays (AudioSource.isPlaying): false once paused, stopped or at the end of a clip not looping.
+    // A play started by enabling a source with play_on_awake is only seen here.
+    optional bool is_playing = 5;
+    // Plays the clip when the source is enabled
+    optional bool play_on_awake = 6;
+    optional bool loop = 7;
+    // Silences the source, which keeps playing
+    optional bool mute = 8;
+    // Linear gain, in [0, 1]
+    optional float volume = 9;
+    // Playback speed and pitch multiplier, 1 for the clip's own, negative to play backwards
+    optional float pitch = 10;
+    // Pan of a 2D sound, from -1 (left) to 1 (right)
+    optional float stereo_pan = 11;
+    // Priority among the sources when there are more than the real voices, from 0 (highest) to 256 (lowest)
+    optional int32 priority = 12;
+    optional bool bypass_effects = 13;
+    optional bool bypass_listener_effects = 14;
+    optional bool bypass_reverb_zones = 15;
+    // Unaffected by AudioListener.volume
+    optional bool ignore_listener_volume = 16;
+    // Keeps playing while AudioListener.pause is set
+    optional bool ignore_listener_pause = 17;
+    // Processed by the spatializer plugin (AudioSettingsUpdate.spatializer_plugin_name)
+    optional bool spatialize = 18;
+    // Spatialized after the source's effects instead of before
+    optional bool spatialize_post_effects = 19;
+    // How much the relative speed of the listener and the source shifts the pitch, 0 for none, 1 for the physical
+    // shift (also scaled by AudioSettingsUpdate.doppler_factor)
+    optional float doppler_level = 20;
+    // When the source's velocity, used for the Doppler effect, is computed
+    optional AudioVelocityUpdateMode velocity_update_mode = 21;
+    // Attenuation over the distance to the listener, between min_distance and max_distance
+    optional AudioRolloffMode rolloff_mode = 22;
+    // Below it the volume is not attenuated, in meters
+    optional float min_distance = 23;
+    // Beyond it the volume is no more attenuated (logarithmic, linear) or the custom curve ends, in meters
+    optional float max_distance = 24;
+    // The following curves are over the distance to the listener normalized by max_distance, constant for a single
+    // value. From 0 (2D) to 1 (3D)
+    optional common.AnimationCurve spatial_blend = 25;
+    // Share of the signal sent to the reverb zones, in [0, 1.1]
+    optional common.AnimationCurve reverb_zone_mix = 26;
+    // Spread angle of a 3D sound over the speakers, in degrees from 0 to 360
+    optional common.AnimationCurve spread = 27;
+    // Volume of the custom rolloff mode, in [0, 1]
+    optional common.AnimationCurve volume_rolloff = 28;
+}
+
+enum AudioRolloffMode {
+    AUDIO_ROLLOFF_MODE_LOGARITHMIC = 0;
+    AUDIO_ROLLOFF_MODE_UNSPECIFIED = -1;
+    AUDIO_ROLLOFF_MODE_LINEAR = 1;
+    // Follows AudioSourceUpdate.volume_rolloff
+    AUDIO_ROLLOFF_MODE_CUSTOM = 2;
+}
+
+enum AudioVelocityUpdateMode {
+    // Fixed if the object has a rigidbody, dynamic otherwise
+    AUDIO_VELOCITY_UPDATE_MODE_AUTO = 0;
+    AUDIO_VELOCITY_UPDATE_MODE_UNSPECIFIED = -1;
+    // At each fixed update (physics step)
+    AUDIO_VELOCITY_UPDATE_MODE_FIXED = 1;
+    // At each frame
+    AUDIO_VELOCITY_UPDATE_MODE_DYNAMIC = 2;
 }
