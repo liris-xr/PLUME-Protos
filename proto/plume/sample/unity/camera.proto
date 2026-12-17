@@ -61,9 +61,26 @@ message CameraUpdate {
     optional common.Matrix4x4 projection_matrix = 38;
     optional common.Matrix4x4 non_jittered_projection_matrix = 39;
     optional bool use_jittered_projection_matrix_for_transparent_rendering = 40;
-    optional float stereo_separation = 41;
-    optional float stereo_convergence = 42;
+    // What each eye of the XR display saw through this camera: empty while the camera renders to no XR display
+    // (stereo_target_eye NONE, a target texture, or no XR display running). Recorded when it changes, e.g. XR starts,
+    // or the IPD or the field of view changes.
+    CameraEyeViews eye_views = 41;
     optional CameraStereoTargetEyeMask stereo_target_eye = 43;
+}
+
+message CameraEyeViews {
+    CameraEyeView left = 1;
+    CameraEyeView right = 2;
+}
+
+message CameraEyeView {
+    // From the camera's view space to this eye's view space, both in Unity's view convention (camera looking down
+    // -Z). The eye's world-to-view matrix is camera_to_eye_matrix * Camera.worldToCameraMatrix, the latter derived
+    // from the camera's transform.
+    common.Matrix4x4 camera_to_eye_matrix = 1;
+    // This eye's projection matrix, in the convention of Camera.projectionMatrix (OpenGL-like, not GPU-adjusted).
+    // Usually an asymmetric frustum.
+    common.Matrix4x4 projection_matrix = 2;
 }
 
 message CameraLayerCullDistances {
