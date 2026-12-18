@@ -7,10 +7,15 @@ import "plume/sample/common/vector2.proto";
 import "plume/sample/common/vector3.proto";
 import "plume/sample/common/quaternion.proto";
 
+// An input action triggered. What does not change from one sample to the next is in its description.
 message InputAction {
-	string name = 1;
+    // The InputActionDescription.id of the action; 0 in records written before descriptions, whose samples hold the
+    // name, binding paths and type below instead.
+    uint32 action = 16;
+    string name = 1;
     repeated string binding_paths = 2;
     InputActionType type = 3;
+
     InputActionPhase phase = 13;
 
     // The value of the control that performed the action
@@ -43,6 +48,18 @@ message InputAction {
     // same device time report the same device state: the later is no new measure. The age is relative to the sample
     // rather than a time of its own so that it costs nothing in the common case.
     uint64 device_update_age = 15;
+}
+
+// What an input action is, which its InputAction samples refer to by id: recorded once, as a declaration, before its
+// first sample, and again under a new id when its name, binding paths or type change (e.g. a rebinding).
+message InputActionDescription {
+    // From 1
+    uint32 id = 1;
+    // "Map/Action", or "Action" for an action without map
+    string name = 2;
+    // The path in effect of each binding, which a runtime rebinding overrides
+    repeated string binding_paths = 3;
+    InputActionType type = 4;
 }
 
 // The controls that an action's bindings resolve to (InputAction.controls). Recorded when the action starts being
@@ -80,6 +97,9 @@ enum ControlSpace {
 
 // A value stored as its memory bytes, decoded with the RawValueLayout of its type.
 message RawValue {
+    // The RawValueLayout.id of the value's type; 0 in records written before layout ids, whose values name their type
+    // below instead.
+    uint32 layout = 3;
     // Full name of the value's C# type, e.g. "UnityEngine.InputSystem.XR.PoseState"
     string type = 1;
     bytes data = 2;
@@ -88,7 +108,9 @@ message RawValue {
 // Memory layout (little-endian) of a RawValue type, measured from the recording application and recorded once per
 // record, before the first value of the type.
 message RawValueLayout {
-    // Full name of the C# type, as in RawValue.type
+    // From 1, which the values of the type refer to it by (RawValue.layout)
+    uint32 id = 4;
+    // Full name of the C# type, e.g. "UnityEngine.InputSystem.XR.PoseState"
     string type = 1;
     uint32 size = 2;
     // Scalar fields, nested structures flattened with dotted names (e.g. "position.x")
