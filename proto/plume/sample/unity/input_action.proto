@@ -33,6 +33,16 @@ message InputAction {
     // release threshold) or CANCELED, as Unity's InputAction.IsPressed. Interactions (e.g. Press, Hold) perform with
     // their own thresholds.
     optional float press_point = 14;
+
+    // How long before the sample's timestamp, in nanoseconds of the record clock, the device that the value is read
+    // from was last updated (InputDevice.lastUpdateTime): the device state the sample reports is from the timestamp
+    // minus this age. 0 when it is the state that triggered the action, at the timestamp. Set when the action is
+    // triggered by another device than the one its value is read from: a composite reads its first bound part (as the
+    // XR Interaction Toolkit's fallback composites read the eye gaze, before the head), and an update of another part
+    // (e.g. the head, also updated before rendering) reports that state again. Two samples of an action reporting the
+    // same device time report the same device state: the later is no new measure. The age is relative to the sample
+    // rather than a time of its own so that it costs nothing in the common case.
+    uint64 device_update_age = 15;
 }
 
 // The controls that an action's bindings resolve to (InputAction.controls). Recorded when the action starts being
