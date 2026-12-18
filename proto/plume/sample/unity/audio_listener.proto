@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+import "plume/sample/unity/audio_source.proto";
+import "plume/sample/unity/identifiers.proto";
+
+// The audio listeners (UnityEngine.AudioListener): the enabled one is the ears the audio sources are heard from, at
+// its transform (recorded by the transform samples).
+
+message AudioListenerCreate {
+    ComponentIdentifier component = 1;
+}
+
+message AudioListenerDestroy {
+    ComponentIdentifier component = 1;
+}
+
+// Each field is only set when it changed since the last update of the listener; the first update sets every field.
+message AudioListenerUpdate {
+    ComponentIdentifier component = 1;
+    // Unity hears from the enabled listener, a single one being expected
+    optional bool enabled = 2;
+    // When the listener's velocity, used for the Doppler effect, is computed
+    optional AudioVelocityUpdateMode velocity_update_mode = 3;
+}
+
+// The state shared by every listener (static members of AudioListener). Recorded whole at the start, at keyframes and
+// when the application changes it.
+message AudioListenerGlobalUpdate {
+    // Linear master gain applied to every source not ignoring it (AudioSourceUpdate.ignore_listener_volume), in [0, 1]
+    float volume = 1;
+    // Pauses every source not ignoring it (AudioSourceUpdate.ignore_listener_pause), keeping their positions
+    bool pause = 2;
+}
