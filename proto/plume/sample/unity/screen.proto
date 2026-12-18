@@ -12,6 +12,9 @@ message ScreenUpdate {
     // In Hz
     double refresh_rate = 3;
     FullScreenMode full_screen_mode = 4;
+    // The application's window (Screen.width and height), in pixels: with XR, the window mirroring the headset
+    uint32 window_width = 5;
+    uint32 window_height = 6;
 }
 
 enum FullScreenMode {

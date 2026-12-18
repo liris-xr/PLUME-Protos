@@ -3,6 +3,8 @@ syntax = "proto3";
 package plume.sample.unity.settings;
 option csharp_namespace = "PLUME.Sample.Unity.Settings";
 
+import "plume/sample/common/vector3.proto";
+
 // The XR setup, while an XR display or input subsystem runs. Recorded whole at the start, at keyframes, when the XR
 // input subsystem updates its tracking origin, and when the rest changes, checked every second. Once XR stops, a last
 // update has every field empty.
@@ -30,6 +32,10 @@ message XRSettingsUpdate {
     string openxr_runtime_name = 10;
     string openxr_runtime_version = 11;
     repeated string openxr_extensions = 12;
+
+    // The play area that the user set up (XRInputSubsystem.TryGetBoundaryPoints), in the tracking space: with the
+    // OpenXR plugin, the 4 corners of its rectangle. Empty when the runtime gives none.
+    repeated common.Vector3 boundary_points = 13;
 }
 
 enum StereoRenderingMode {

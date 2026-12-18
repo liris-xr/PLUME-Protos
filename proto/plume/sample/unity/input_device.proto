@@ -42,6 +42,20 @@ message InputDeviceTrackingState {
     bool rotation = 3;
 }
 
+// A haptic impulse that the application sent to a device (a SendHapticImpulseCommand of the Input System, e.g.
+// XRControllerWithRumble.SendImpulse), recorded when sent. Not those of the OpenXR plugin's haptic actions
+// (OpenXRInput.SendHapticImpulse), which go straight to the runtime.
+message HapticImpulse {
+    // InputDevice.id
+    uint32 device = 1;
+    // The motor
+    uint32 channel = 2;
+    // From 0 to 1
+    float amplitude = 3;
+    // In seconds
+    float duration = 4;
+}
+
 // A flag of UnityEngine.XR.InputDeviceCharacteristics.
 enum XRDeviceCharacteristic {
     XR_DEVICE_CHARACTERISTIC_NONE = 0;
