@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package plume.sample.unity;
+option csharp_namespace = "PLUME.Sample.Unity";
+
+// Whether the user could see and use the application. Recorded whole at the start, at keyframes and when it changes;
+// a field is unset when the application cannot tell.
+message SessionStateUpdate {
+    // Whether the application's window has the focus (Application.isFocused). With XR on a computer, the headset shows
+    // the application whatever window has the focus.
+    optional bool application_focused = 1;
+    // While XR runs, with the OpenXR plugin (1.11 or later): whether the OpenXR session is focused (session state
+    // FOCUSED), i.e. the application gets the input. Otherwise it is hidden, or visible behind a system menu.
+    optional bool xr_focused = 2;
+    // While XR runs: whether the user wears the headset. With the OpenXR plugin (1.11 or later), as the runtime reports
+    // it with XR_EXT_user_presence (see XRSettingsUpdate.openxr_extensions), true when it cannot sense it; without it,
+    // CommonUsages.userPresence of the head device.
+    optional bool user_present = 3;
+}
+
+// The timings of the application frames since the previous one, aggregated: recorded every second. All in
+// microseconds.
+message FrameStats {
+    // The frame durations (Time.unscaledDeltaTime): a frame longer than the display's period (see
+    // XRSettingsUpdate.display_refresh_rate) missed a refresh.
+    uint32 frame_time_mean = 1;
+    uint32 frame_time_max = 2;
+    // Of FrameTimingManager: the CPU time of a frame and its GPU time. Unset when the platform does not measure them,
+    // e.g. in a player built without the "Frame Timing Stats" player setting.
+    optional uint32 cpu_time_mean = 3;
+    optional uint32 cpu_time_max = 4;
+    optional uint32 gpu_time_mean = 5;
+    optional uint32 gpu_time_max = 6;
+    // The main thread time of the recorder's frame steps: its own cost, included in the frame durations.
+    uint32 recorder_time_mean = 7;
+    uint32 recorder_time_max = 8;
+}
+
+// The battery of the device running the application (SystemInfo.batteryLevel and batteryStatus), e.g. of a standalone
+// headset. Recorded at the start, at keyframes and when it changes, checked every second; never recorded without a
+// battery.
+message BatteryUpdate {
+    // In percent
+    uint32 level = 1;
+    BatteryStatus status = 2;
+}
+
+enum BatteryStatus {
+    BATTERY_STATUS_UNKNOWN = 0;
+    BATTERY_STATUS_CHARGING = 1;
+    BATTERY_STATUS_DISCHARGING = 2;
+    BATTERY_STATUS_NOT_CHARGING = 3;
+    BATTERY_STATUS_FULL = 4;
+}
+
+// A change of the XR device's performance that the OpenXR runtime notified (XR_EXT_performance_settings, when the
+// application enables the "XR Performance Settings" feature of the OpenXR plugin, 1.11 or later), e.g. it throttles
+// as it heats. Recorded when notified.
+message XRPerformanceNotification {
+    XRPerformanceDomain domain = 1;
+    XRPerformanceSubDomain sub_domain = 2;
+    XRPerformanceLevel level = 3;
+}
+
+enum XRPerformanceDomain {
+    XR_PERFORMANCE_DOMAIN_UNSPECIFIED = 0;
+    XR_PERFORMANCE_DOMAIN_CPU = 1;
+    XR_PERFORMANCE_DOMAIN_GPU = 2;
+}
+
+enum XRPerformanceSubDomain {
+    XR_PERFORMANCE_SUB_DOMAIN_UNSPECIFIED = 0;
+    XR_PERFORMANCE_SUB_DOMAIN_COMPOSITING = 1;
+    XR_PERFORMANCE_SUB_DOMAIN_RENDERING = 2;
+    XR_PERFORMANCE_SUB_DOMAIN_THERMAL = 3;
+}
+
+enum XRPerformanceLevel {
+    XR_PERFORMANCE_LEVEL_NORMAL = 0;
+    XR_PERFORMANCE_LEVEL_WARNING = 1;
+    XR_PERFORMANCE_LEVEL_IMPAIRED = 2;
+}

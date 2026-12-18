@@ -20,6 +20,8 @@ message RecordMetadata {
     string extra_metadata = 4;
     ApplicationInfo application = 5;
     SystemInfo system = 6;
+    // The offset of the local time from UTC at start_time, in minutes, e.g. 60 for UTC+01:00
+    optional sint32 utc_offset = 7;
 }
 
 // The application recorded.
@@ -59,6 +61,8 @@ message SystemInfo {
     string graphics_device_version = 10;
     // In MB
     int32 graphics_memory_size = 11;
+    // The culture of the system (CultureInfo.CurrentCulture.Name), e.g. "fr-FR": how it writes dates and numbers
+    string locale = 12;
 }
 
 message RecordMetrics {
