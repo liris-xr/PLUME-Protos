@@ -153,6 +153,11 @@ message AudioSourceUpdate {
     optional common.AnimationCurve spread = 27;
     // Volume of the custom rolloff mode, in [0, 1]
     optional common.AnimationCurve volume_rolloff = 28;
+    // Where the clip plays, in samples of the clip (AudioClip.frequency per second, as AudioSource.timeSamples), only
+    // in the full update of a playing source (at a keyframe or its creation): a replay starting from a keyframe resumes
+    // the clip there, advancing it from the keyframe as the later updates and events say. Between keyframes the
+    // position follows from the playback commands, seeks and pitch.
+    optional int32 time_samples = 29;
 }
 
 enum AudioRolloffMode {
